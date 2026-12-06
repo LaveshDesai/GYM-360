@@ -8,7 +8,10 @@
 | Add Member | ✅ | ✅ | ❌ | ❌ |
 | Renew Member | ✅ | ✅ | ❌ | ❌ |
 | Member Lookup | ✅ | ✅ | ❌ | ❌ |
-| Generate Reports | ✅ | ❌ | ✅ | ❌ |
+| Request Receipt | ✅ | ✅ | ❌ | ❌ |
+| Generate Receipts | ❌ | ❌ | ✅ | ❌ |
+| Request Reports | ✅ | ✅ | ❌ | ❌ |
+| Generate Reports | ❌ | ❌ | ✅ | ❌ |
 | Revenue View | ✅ | ❌ | ✅ | ❌ |
 | Send Notifications | ❌ | ❌ | ✅ | ❌ |
 | Receive Notifications | ✅ | ❌ | ❌ | ✅ |
