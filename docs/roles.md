@@ -3,7 +3,15 @@
 
 ## Permission Matrix
 
-![Role Permission Matrix](GYM-360/assests/images/Roles_permission_matrix.png)
+| Action | Owner | Receptionist | Automation | Member |
+|----------|----------|----------|----------|----------|
+| Add Member | ✅ | ✅ | ❌ | ❌ |
+| Renew Member | ✅ | ✅ | ❌ | ❌ |
+| Member Lookup | ✅ | ✅ | ❌ | ❌ |
+| Generate Reports | ✅ | ❌ | ✅ | ❌ |
+| Revenue View | ✅ | ❌ | ✅ | ❌ |
+| Send Notifications | ❌ | ❌ | ✅ | ❌ |
+| Receive Notifications | ✅ | ❌ | ❌ | ✅ |
 
 ---
 
