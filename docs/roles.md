@@ -3,7 +3,7 @@
 
 ## Permission Matrix
 
-![Role Permission Matrix](../assets/images/Roles_permission_matrix.png)
+![Role Permission Matrix](assests/images/Roles_permission_matrix.png)
 
 ---
 
