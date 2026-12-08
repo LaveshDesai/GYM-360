@@ -4,7 +4,7 @@
 
 Google Sheets serves as the reporting and monitoring layer for the Gym Automation System.
 
-Important:
+## Important
 
 ```text
 PostgreSQL = Source of Truth
@@ -39,6 +39,8 @@ C --> G[Expiry Tracking Sheet]
 C --> H[Reports Sheet]
 
 C --> I[Notification Logs Sheet]
+
+C --> J[Pricing Configuration Sheet]
 ```
 
 ---
@@ -61,6 +63,8 @@ A --> E[Expiry Tracking]
 A --> F[Reports]
 
 A --> G[Notification Logs]
+
+A --> H[Pricing Configuration]
 ```
 
 ---
@@ -91,6 +95,14 @@ Rahul Sharma
 rahul@gmail.com
 14-Nov-2026
 Active
+```
+
+## Status Values
+
+```text
+Active
+Inactive
+Left Gym
 ```
 
 ---
@@ -131,25 +143,57 @@ Active
 
 Stores every payment made by members.
 
+Every admission and renewal creates a payment record.
+
 ## Columns
 
 ```text
 Receipt Number
 Member ID
-Amount Paid
+Transaction Type
+Plan
+Membership Fee
+Registration Fee
+Total Amount
 Payment Method
 Payment Date
 Payment Screenshot Link
 ```
 
-## Example
+## Transaction Types
+
+```text
+New Admission
+Renewal
+```
+
+## Example (Admission)
 
 ```text
 REC001
 MEM001
+New Admission
+Monthly
 1200
+300
+1500
 UPI
 14-Nov-2026
+Google Drive URL
+```
+
+## Example (Renewal)
+
+```text
+REC002
+MEM001
+Renewal
+Monthly
+1200
+0
+1200
+UPI
+14-Dec-2026
 Google Drive URL
 ```
 
@@ -227,6 +271,8 @@ Revenue
 
 Stores the history of notifications sent.
 
+This prevents duplicate reminders.
+
 ## Columns
 
 ```text
@@ -249,15 +295,85 @@ WhatsApp
 
 ```text
 Welcome Message
-
 Expiry Reminder
-
 Expiry Today
-
 Membership Expired
-
 Renewal Confirmation
+Receipt Delivered
 ```
+
+---
+
+# Sheet 7: Pricing Configuration
+
+## Purpose
+
+Stores configurable gym pricing.
+
+No prices should be hardcoded inside workflows.
+
+n8n reads these values before calculating fees.
+
+## Columns
+
+```text
+Setting
+Value
+```
+
+## Example
+
+```text
+Registration Fee      300
+Monthly Plan         1200
+Quarterly Plan       3000
+Half-Yearly Plan     5500
+Yearly Plan         10000
+```
+
+## Business Rules
+
+### New Admission
+
+```text
+Total Amount
+
+=
+Registration Fee
++
+Selected Plan Fee
+```
+
+Example:
+
+```text
+Registration Fee = 300
+
+Monthly Plan = 1200
+
+Total = 1500
+```
+
+---
+
+### Membership Renewal
+
+```text
+Total Amount
+
+=
+Selected Plan Fee Only
+```
+
+Example:
+
+```text
+Monthly Plan = 1200
+
+Total = 1200
+```
+
+Registration Fee is never charged during renewals.
 
 ---
 
@@ -272,19 +388,25 @@ participant N as n8n
 participant DB as PostgreSQL
 participant GS as Google Sheets
 
-M->>GF: Submit Admission / Renewal Form
+M->>GF: Submit Admission or Renewal Form
 
 GF->>N: New Form Response
 
-N->>DB: Validate & Store Data
+N->>DB: Validate Data
+
+N->>DB: Read Pricing Configuration
+
+N->>DB: Create Member / Renewal Records
 
 DB-->>N: Success
 
 N->>GS: Update Reporting Sheets
 
-GS-->>N: Updated
+GS-->>N: Data Updated
 
-N-->>M: Email + WhatsApp Confirmation
+N-->>M: Email Receipt
+
+N-->>M: WhatsApp Confirmation
 ```
 
 ---
@@ -298,6 +420,8 @@ N-->>M: Email + WhatsApp Confirmation
 - Payment tracking
 - Expiry monitoring
 - Notification history
+- Configurable pricing
+- Automated fee calculations
 - Audit-friendly records
 
 ---
