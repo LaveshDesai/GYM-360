@@ -230,3 +230,96 @@ Stores the history of notifications sent.
 ## Columns
 
 ```text
+Member ID
+Notification Type
+Channel
+Sent At
+```
+
+## Example
+
+```text
+MEM001
+Expiry Reminder
+WhatsApp
+12-Dec-2026 09:00 AM
+```
+
+## Notification Types
+
+```text
+Welcome Message
+
+Expiry Reminder
+
+Expiry Today
+
+Membership Expired
+
+Renewal Confirmation
+```
+
+---
+
+# Client-Friendly Data Flow
+
+```mermaid
+sequenceDiagram
+
+participant M as Member
+participant GF as Google Form
+participant N as n8n
+participant DB as PostgreSQL
+participant GS as Google Sheets
+
+M->>GF: Submit Admission / Renewal Form
+
+GF->>N: New Form Response
+
+N->>DB: Validate & Store Data
+
+DB-->>N: Success
+
+N->>GS: Update Reporting Sheets
+
+GS-->>N: Updated
+
+N-->>M: Email + WhatsApp Confirmation
+```
+
+---
+
+# Benefits
+
+- No manual spreadsheet maintenance
+- Centralized reporting
+- Automatic report generation
+- Membership tracking
+- Payment tracking
+- Expiry monitoring
+- Notification history
+- Audit-friendly records
+
+---
+
+# Architecture Rule
+
+```text
+Google Forms
+        ↓
+n8n
+        ↓
+PostgreSQL
+        ↓
+Google Sheets
+
+Never:
+
+Google Forms
+        ↓
+Google Sheets
+        ↓
+Manual Editing
+```
+
+The database remains the source of truth, while Google Sheets provides management visibility and reporting.
