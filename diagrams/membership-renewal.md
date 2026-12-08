@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Renew an existing member's gym membership without creating duplicate records.
+Renew an existing member's gym membership without creating duplicate records while automatically applying the latest pricing configuration.
 
 ---
 
@@ -26,7 +26,6 @@ Google Form
 
 ### Payment Information
 
-- Amount Paid *
 - Payment Method *
   - Cash
   - UPI
@@ -40,14 +39,66 @@ Google Form
 
 ---
 
+# Pricing Rules
+
+All pricing values are fetched dynamically from:
+
+```text
+Pricing Configuration Sheet
+```
+
+### Membership Renewal
+
+```text
+Total Amount
+
+=
+Selected Membership Plan Fee
+```
+
+### Important
+
+```text
+Registration Fee is NEVER charged during renewal.
+```
+
+Example:
+
+```text
+Monthly Plan = ₹1200
+
+Total Amount = ₹1200
+```
+
+If later pricing changes:
+
+```text
+Monthly Plan = ₹1500
+```
+
+Then:
+
+```text
+Total Amount = ₹1500
+```
+
+without changing any workflow.
+
+---
+
 # System Generated Fields
 
 The following data is generated automatically.
 
-- Receipt Number
-- Payment Record
-- Renewal Timestamp
-- Updated Expiry Date
+```text
+Receipt Number
+Payment Record
+Renewal Timestamp
+Current Membership Status
+Updated Expiry Date
+Membership Fee
+Total Amount
+```
 
 ---
 
@@ -60,6 +111,7 @@ participant M as Member
 participant GF as Renewal Form
 participant N as n8n
 participant DB as PostgreSQL
+participant PC as Pricing Configuration
 participant GS as Google Sheets
 participant PDF as PDF Generator
 participant EM as Email Service
@@ -77,26 +129,51 @@ N->>DB: Fetch Current Membership
 
 DB-->>N: Current Expiry Date
 
-N->>N: Calculate New Expiry
+N->>PC: Read Current Plan Pricing
+
+PC-->>N: Membership Fee
+
+N->>N: Calculate Total Amount
+
+N->>N: Calculate New Expiry Date
+
 N->>N: Generate Receipt Number
 
 N->>DB: Create Payment Record
 
 N->>DB: Update Membership
 
-N->>GS: Update Reports
+N->>GS: Update Reporting Sheets
 
 N->>PDF: Generate Receipt
 
 PDF-->>N: Receipt Created
 
-N->>EM: Send Receipt
+N->>EM: Send Receipt Email
 
 N->>WA: Send Renewal Confirmation
 
 WA-->>M: Membership Renewed
 
 EM-->>M: Receipt Delivered
+```
+
+---
+
+# Expiry Calculation Rules
+
+Membership validity is calculated using calendar months, not fixed days.
+
+### Examples
+
+```text
+14-Nov-2026 + 1 Month = 14-Dec-2026
+
+14-Nov-2026 + 3 Months = 14-Feb-2027
+
+31-Jan-2027 + 1 Month = 28-Feb-2027
+
+31-Jan-2028 + 1 Month = 29-Feb-2028
 ```
 
 ---
@@ -108,18 +185,26 @@ EM-->>M: Receipt Delivered
 If membership has not expired:
 
 ```text
-New Expiry =
-Current Expiry Date + Plan Duration
+New Expiry
+
+=
+
+Current Expiry Date
++
+Selected Plan Duration
 ```
 
-Example:
+### Example
 
 ```text
-Current Expiry = 14 Dec 2026
+Current Expiry:
+14-Dec-2026
 
-Renew Monthly Plan
+Selected Plan:
+Monthly
 
-New Expiry = 14 Jan 2027
+New Expiry:
+14-Jan-2027
 ```
 
 ---
@@ -129,51 +214,100 @@ New Expiry = 14 Jan 2027
 If membership has already expired:
 
 ```text
-New Expiry =
-Current Date + Plan Duration
+New Expiry
+
+=
+
+Current Date
++
+Selected Plan Duration
 ```
 
-Example:
+### Example
 
 ```text
-Membership Expired = 01 Nov 2026
+Membership Expired:
+01-Nov-2026
 
-Renew Date = 14 Nov 2026
+Renewal Date:
+14-Nov-2026
 
-Monthly Plan
+Selected Plan:
+Monthly
 
-New Expiry = 14 Dec 2026
+New Expiry:
+14-Dec-2026
 ```
 
 ---
 
 # Example
 
-Input:
+## Pricing Configuration
 
-Phone Number: 9876543210
+```text
+Monthly Plan = ₹1200
+```
 
-Plan: Monthly
+---
 
-Amount Paid: ₹1200
+## Form Submission
 
-Payment Method: UPI
+```text
+Phone Number:
+9876543210
 
-Screenshot: Uploaded
+Selected Plan:
+Monthly
 
-Result:
+Payment Method:
+UPI
 
-Member Found: MEM0001
+Payment Screenshot:
+Uploaded
+```
 
-New Receipt: REC0002
+---
 
-Membership Extended
+## System Generated Data
 
-New Expiry Calculated
+```text
+Existing Member:
+MEM001
 
-Status: Active
+Receipt Number:
+REC002
 
-Receipt Delivered:
+Membership Fee:
+₹1200
 
-- Email
-- WhatsApp
+Registration Fee:
+₹0
+
+Total Amount:
+₹1200
+
+New Expiry:
+14-Jan-2027
+
+Status:
+Active
+```
+
+---
+
+# Expected Outcome
+
+The system automatically:
+
+1. Validates Renewal Data
+2. Finds Existing Member
+3. Reads Current Pricing Configuration
+4. Calculates Membership Charges
+5. Calculates New Expiry Date
+6. Creates Payment Record
+7. Updates Membership Record
+8. Updates Google Sheets
+9. Generates PDF Receipt
+10. Sends Receipt by Email
+11. Sends Renewal Confirmation through WhatsApp
