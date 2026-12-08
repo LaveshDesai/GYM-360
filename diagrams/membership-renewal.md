@@ -54,57 +54,49 @@ The following data is generated automatically.
 # Membership Renewal Workflow
 
 ```mermaid
-flowchart TD
+sequenceDiagram
 
-A[Member or Receptionist Opens Renewal Form]
+participant M as Member
+participant GF as Renewal Form
+participant N as n8n
+participant DB as PostgreSQL
+participant GS as Google Sheets
+participant PDF as PDF Generator
+participant EM as Email Service
+participant WA as WhatsApp Service
 
-A --> B[Enter Phone Number]
+M->>GF: Submit Renewal Form
 
-B --> C[Select Membership Plan]
+GF->>N: Renewal Request
 
-C --> D[Provide Payment Information]
+N->>DB: Find Member By Phone Number
 
-D --> E[Upload Payment Screenshot]
+DB-->>N: Member Found
 
-E --> F[Submit Form]
+N->>DB: Fetch Current Membership
 
-F --> G[n8n Workflow Trigger]
+DB-->>N: Current Expiry Date
 
-G --> H[Find Member In PostgreSQL]
+N->>N: Calculate New Expiry
+N->>N: Generate Receipt Number
 
-H --> I{Member Found?}
+N->>DB: Create Payment Record
 
-I -->|No| J[Send Error Notification]
+N->>DB: Update Membership
 
-I -->|Yes| K[Fetch Current Membership]
+N->>GS: Update Reports
 
-K --> L{Membership Active?}
+N->>PDF: Generate Receipt
 
-L -->|Yes| M[Use Current Expiry Date]
+PDF-->>N: Receipt Created
 
-L -->|No| N[Use Current Date]
+N->>EM: Send Receipt
 
-M --> O[Calculate New Expiry]
+N->>WA: Send Renewal Confirmation
 
-N --> O
+WA-->>M: Membership Renewed
 
-O --> P[Create Payment Record]
-
-P --> Q[Generate Receipt Number]
-
-Q --> R[Generate PDF Receipt]
-
-R --> S[Update Membership Record]
-
-S --> T[(PostgreSQL)]
-
-T --> U[Update Google Sheets]
-
-U --> V[Send Receipt Email]
-
-V --> W[Send WhatsApp Confirmation]
-
-W --> X[Membership Successfully Renewed]
+EM-->>M: Receipt Delivered
 ```
 
 ---
