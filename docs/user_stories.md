@@ -6,9 +6,9 @@
 
 As a gym owner,
 
-I want to receive reports about active, expiring, and expired memberships,
+I want to receive reports about active, expiring, expired, and inactive members,
 
-so that I can monitor the overall health of the business.
+so that I can monitor the overall health of the gym.
 
 ---
 
@@ -16,9 +16,19 @@ so that I can monitor the overall health of the business.
 
 As a gym owner,
 
-I want to receive revenue reports,
+I want to receive automated revenue reports,
 
-so that I can track gym income without manually maintaining spreadsheets.
+so that I can track business performance without maintaining spreadsheets manually.
+
+---
+
+### Pricing Management
+
+As a gym owner,
+
+I want to update membership plans and registration fees in one place,
+
+so that pricing changes automatically apply to future admissions and renewals.
 
 ---
 
@@ -26,9 +36,19 @@ so that I can track gym income without manually maintaining spreadsheets.
 
 As a gym owner,
 
-I want to receive notifications about memberships that are expiring or expired,
+I want to receive notifications about memberships that are expiring or have expired,
 
-so that I can take action before members leave.
+so that I can proactively retain members.
+
+---
+
+### Member Retention
+
+As a gym owner,
+
+I want inactive and expired members to remain in the system,
+
+so that I can analyze member retention and re-engage former members.
 
 ---
 
@@ -36,9 +56,9 @@ so that I can take action before members leave.
 
 As a gym owner,
 
-I want routine administrative tasks to run automatically,
+I want routine gym operations to run automatically,
 
-so that I can focus on growing the business.
+so that I can spend more time growing the business.
 
 ---
 
@@ -48,9 +68,9 @@ so that I can focus on growing the business.
 
 As a receptionist,
 
-I want member information submitted through a Google Form,
+I want members to submit their details through a Google Form,
 
-so that new memberships can be created without manual spreadsheet updates.
+so that memberships can be created without manual data entry.
 
 ---
 
@@ -58,9 +78,19 @@ so that new memberships can be created without manual spreadsheet updates.
 
 As a receptionist,
 
-I want to submit renewal details through a simple form,
+I want members to submit renewal requests through a simple renewal form,
 
-so that existing memberships can be extended quickly.
+so that memberships can be renewed quickly and accurately.
+
+---
+
+### Member Search
+
+As a receptionist,
+
+I want to look up members using their phone number,
+
+so that I can assist them quickly.
 
 ---
 
@@ -68,19 +98,19 @@ so that existing memberships can be extended quickly.
 
 As a receptionist,
 
-I want receipts to be generated automatically after payments are recorded,
+I want receipts to be generated automatically after payments are processed,
 
-so that I do not have to create receipts manually.
+so that I do not have to prepare receipts manually.
 
 ---
 
-### Member Lookup
+### Member Deactivation
 
 As a receptionist,
 
-I want to search for member information using a phone number,
+I want to mark members as inactive when they leave the gym,
 
-so that I can assist members quickly.
+so that member history and payment records remain preserved.
 
 ---
 
@@ -90,9 +120,19 @@ so that I can assist members quickly.
 
 As a member,
 
-I want to submit my membership details through a simple form,
+I want to register using a simple form,
 
 so that I can join the gym without paperwork.
+
+---
+
+### Transparent Pricing
+
+As a member,
+
+I want my admission charges to be calculated automatically,
+
+so that I am billed correctly according to gym pricing policies.
 
 ---
 
@@ -110,7 +150,7 @@ so that I know my membership has been activated successfully.
 
 As a member,
 
-I want to receive my payment receipt through email,
+I want to receive a receipt after every payment,
 
 so that I have proof of payment for future reference.
 
@@ -122,7 +162,7 @@ As a member,
 
 I want to receive reminders before my membership expires,
 
-so that I can renew on time.
+so that I can renew my membership on time.
 
 ---
 
@@ -132,7 +172,7 @@ As a member,
 
 I want to receive a notification when my membership expires,
 
-so that I am aware that renewal is required.
+so that I know renewal is required.
 
 ---
 
@@ -140,7 +180,7 @@ so that I am aware that renewal is required.
 
 As a member,
 
-I want confirmation after renewing my membership,
+I want to receive confirmation after renewing my membership,
 
 so that I know my membership validity has been extended.
 
@@ -154,7 +194,47 @@ As an automation system,
 
 I want to create member, membership, and payment records automatically,
 
-so that all information remains consistent across the platform.
+so that all business records remain consistent.
+
+---
+
+### Duplicate Prevention
+
+As an automation system,
+
+I want to verify whether a member already exists,
+
+so that duplicate memberships are not created.
+
+---
+
+### Pricing Calculation
+
+As an automation system,
+
+I want to read pricing values from the Pricing Configuration Sheet,
+
+so that membership prices can be updated without modifying workflows.
+
+---
+
+### Admission Fee Calculation
+
+As an automation system,
+
+I want to apply the registration fee only to new admissions,
+
+so that members are charged correctly.
+
+---
+
+### Renewal Fee Calculation
+
+As an automation system,
+
+I want to exclude registration fees from renewals,
+
+so that only membership plan charges are applied.
 
 ---
 
@@ -162,9 +242,9 @@ so that all information remains consistent across the platform.
 
 As an automation system,
 
-I want to calculate membership expiry dates automatically,
+I want to calculate membership expiry using calendar months,
 
-so that membership validity is always accurate.
+so that leap years and varying month lengths are handled correctly.
 
 ---
 
@@ -182,7 +262,7 @@ so that manual receipt creation is eliminated.
 
 As an automation system,
 
-I want to send notifications automatically,
+I want to send automated notifications,
 
 so that members and owners receive timely updates.
 
@@ -192,9 +272,9 @@ so that members and owners receive timely updates.
 
 As an automation system,
 
-I want to generate reports automatically,
+I want to generate business reports automatically,
 
-so that gym owners can monitor operations without manual effort.
+so that owners can monitor gym operations with minimal effort.
 
 ---
 
@@ -204,4 +284,14 @@ As an automation system,
 
 I want to synchronize reporting data to Google Sheets,
 
-so that gym owners can view business information in a familiar format.
+so that management can view business information easily.
+
+---
+
+### Member Status Management
+
+As an automation system,
+
+I want to manage Active, Inactive, Expiring, and Expired member states,
+
+so that membership status remains accurate throughout the member lifecycle.
