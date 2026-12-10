@@ -87,9 +87,10 @@ erDiagram
         timestamp created_at
     }
 
-    NOTIFICATION_LOGS {
+   NOTIFICATION_LOGS {
         string notification_id PK
         string member_id FK
+        string recipient_type
         string notification_type
         string channel
         timestamp sent_at
